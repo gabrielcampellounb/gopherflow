@@ -5,8 +5,9 @@
 **GopherFlow** é uma linguagem funcional, dinamicamente tipada e orientada a
 fluxos de processamento de dados.
 
-Esta especificação descreve a direção planejada da linguagem. Consulte o
-[`README.md`](./README.md) para saber quais recursos já estão implementados.
+Esta especificação descreve a sintaxe e a semântica implementadas na revisão
+atual. Consulte o [`README.md`](./README.md) para uma visão resumida do projeto
+e as [páginas de documentação](./docs/index.md) para tutoriais e arquitetura.
 
 Características principais:
 
@@ -428,6 +429,8 @@ source("data.csv")
 |> sink("result.csv");
 ```
 
-A implementação poderá transformar internamente o fluxo em estágios concorrentes
-conectados por canais do Go, sem expor detalhes de concorrência na sintaxe da
-linguagem.
+Nesta implementação, os estágios das operações de fluxo são executados em
+sequência e materializados em memória. O avaliador pode distribuir itens puros e
+independentes de listas e registros entre workers; isso não transforma os
+estágios de dataflow em um pipeline concorrente. Consulte
+[concorrência e limites](./docs/implementacao/concorrencia.md).
