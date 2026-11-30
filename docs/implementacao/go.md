@@ -8,7 +8,7 @@ O módulo declara Go 1.27 e o código de produção usa a biblioteca padrão. Pa
 
 A divisão em pacotes `token`, `lexer`, `parser`, `ast`, `evaluator`, `runtime` e `stdlib` torna visível a passagem entre fases. Interfaces pequenas, como `runtime.Value` e `runtime.FunctionInvoker`, permitem representar tipos da linguagem e invocar callbacks sem circularidade entre pacotes. Erros retornados explicitamente ajudam a distinguir falhas léxicas, sintáticas, de tipo e de execução.
 
-Esses pontos são uma **justificativa técnica inferida da implementação**, não uma declaração documentada dos autores sobre a decisão original. O grupo deve confirmar a motivação histórica se ela for exigida na apresentação.
+Esses pontos constituem uma **justificativa técnica baseada na implementação**; não registram a motivação histórica da escolha pela equipe.
 
 ## Compromissos da escolha
 

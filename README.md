@@ -98,9 +98,9 @@ O projeto também possui testes de regressão, fuzzing, concorrência e CLI; o [
 
 - [Índice navegável](docs/index.md) e [primeiros passos](docs/comecando.md).
 - [Tutorial da linguagem](docs/tutorial.md), [referência das operações](docs/dados/biblioteca.md) e [arquitetura](docs/implementacao/arquitetura.md).
-- [Especificação completa da linguagem](LANGUAGE.md), [validação](docs/TESTING.md) e [guia de estudo em PDF](docs/GopherFlow-guia-de-estudo.pdf).
+- [Especificação completa da linguagem](LANGUAGE.md), [validação](docs/TESTING.md) e [guia de estudo em PDF](docs/GopherFlow-guia-de-estudo.pdf), produzido em uma revisão anterior. O roteiro de 15 a 20 minutos desse guia não corresponde ao limite atual de 10 minutos para o vídeo final.
 - [Como gerar o site HTML com MkDocs](docs/site.md). O endereço do GitHub Pages será divulgado após a publicação.
 
 ## Integrantes e contribuições
 
-O histórico Git registra os nomes **Gabriel Campello** e **Luidgi Varela**. Os commits de Luidgi Varela incluem operadores aritméticos, relacionais e lógicos e expressões condicionais; os de Gabriel Campello incluem núcleo do interpretador, operações de dataflow, concorrência, otimização, correções e documentação. Há também commits de funções e listas cuja atribuição a um nome real ainda precisa ser confirmada pelo grupo. Esta descrição resume apenas o histórico disponível; contribuições fora dos commits e a atribuição individual final também precisam de revisão. Veja a [página de contribuições](docs/contribuicoes.md).
+**Luidgi Varela Carneiro** implementou operadores e condicionais e participou da organização da documentação. **Gabriel Campello D'Albuquerque Lima** trabalhou no núcleo do interpretador, no processamento de dados e CSV, na otimização, na concorrência e na integração do projeto. **Marcello da Silva Mangueira** desenvolveu funções, chamadas de funções e listas, com testes e revisões dessas implementações. As matrículas e a descrição das atividades de cada integrante estão na [página de contribuições](docs/contribuicoes.md).

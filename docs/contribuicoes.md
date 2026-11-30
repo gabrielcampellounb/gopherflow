@@ -1,19 +1,21 @@
 # Integrantes e contribuições
 
-Esta página resume **somente o que o histórico Git confirma**. Ela não substitui a revisão do grupo exigida para a entrega da disciplina. Nomes completos, matrículas e trabalho realizado fora dos commits precisam de confirmação antes da descrição individual final.
+O GopherFlow foi desenvolvido por três integrantes na disciplina de Linguagens de Programação da Universidade de Brasília (UnB).
 
-| Nome registrado no Git | Evidência resumida no histórico |
-| --- | --- |
-| Gabriel Campello | Commits do núcleo inicial, gramática e execução de arquivos, operações de dataflow e CSV, otimização, avaliação concorrente, correções, testes e documentação. Exemplos: [`2127c83`](https://github.com/gabrielcampellounb/gopherflow/commit/2127c83), [`0be981d`](https://github.com/gabrielcampellounb/gopherflow/commit/0be981d), [`b604330`](https://github.com/gabrielcampellounb/gopherflow/commit/b604330). |
-| Luidgi Varela | Commits de operadores aritméticos, relacionais e lógicos, negação e expressões condicionais. Exemplo: [`162025f`](https://github.com/gabrielcampellounb/gopherflow/commit/162025f). |
+## Luidgi Varela Carneiro — 231011669
 
-Também há commits de AST, parser, avaliação e testes de funções e listas, como [`7d49310`](https://github.com/gabrielcampellounb/gopherflow/commit/7d49310) e [`17587b1`](https://github.com/gabrielcampellounb/gopherflow/commit/17587b1). O grupo ainda precisa confirmar o nome real a associar a essas contribuições.
+Implementou operadores aritméticos, relacionais e lógicos, operadores unários e expressões condicionais. O trabalho incluiu alterações no lexer, parser, AST e avaliador, além dos respectivos testes. Também participou da organização e revisão da documentação do projeto.
 
-## Pendências para a versão de entrega
+## Gabriel Campello D'Albuquerque Lima — 241008110
 
-- Confirmar a autoria nominal dos commits de funções e listas e a lista final de integrantes.
-- Revisar com cada integrante o escopo de sua contribuição, inclusive trabalho em pares, revisões e atividades não representadas por commits.
-- Confirmar se a documentação e o site desta branch devem ser atribuídos a uma pessoa específica ou ao grupo.
-- Inserir a URL pública do site somente depois da publicação autorizada. A URL do repositório é [github.com/gabrielcampellounb/gopherflow](https://github.com/gabrielcampellounb/gopherflow).
+Trabalhou no núcleo do interpretador, nas operações de processamento de dados e CSV, na otimização da AST e na avaliação concorrente. Também contribuiu com testes, correções e integração do projeto.
 
-O [README](https://github.com/gabrielcampellounb/gopherflow/blob/main/README.md) fornece o resumo do projeto. Para reconstruir a autoria diretamente, use `git log --format="%h %an %s"` na cópia local.
+## Marcello da Silva Mangueira — 211066150
+
+Implementou os recursos de funções e chamadas de funções da linguagem, incluindo testes. Desenvolveu os recursos de listas e revisou o código dessas implementações.
+
+## Referências no histórico
+
+- Operadores e condicionais: [`162025f`](https://github.com/gabrielcampellounb/gopherflow/commit/162025f) e commits anteriores da mesma série.
+- Núcleo, processamento de dados e avaliação concorrente: [`2127c83`](https://github.com/gabrielcampellounb/gopherflow/commit/2127c83), [`0be981d`](https://github.com/gabrielcampellounb/gopherflow/commit/0be981d) e [`b604330`](https://github.com/gabrielcampellounb/gopherflow/commit/b604330).
+- Funções e listas: [`7d49310`](https://github.com/gabrielcampellounb/gopherflow/commit/7d49310), [`615f06f`](https://github.com/gabrielcampellounb/gopherflow/commit/615f06f), [`5b51358`](https://github.com/gabrielcampellounb/gopherflow/commit/5b51358) e [`17587b1`](https://github.com/gabrielcampellounb/gopherflow/commit/17587b1). As atividades de Marcello também foram confirmadas em mensagens do grupo de 18 a 21 de novembro de 2026.

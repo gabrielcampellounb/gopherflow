@@ -21,10 +21,10 @@ determinística dos valores. Avaliações independentes compartilham uma AST em 
 teste paralelo; isso não implica que um Environment mutável possa ser escrito
 simultaneamente por várias goroutines.
 
-Os testes de conformidade exercitam records, acesso a campos, chamadas e
+Os testes de conformidade exercitam registros, acesso a campos, chamadas e
 pipelines com e sem otimização, incluindo a ordem dos efeitos. Os testes de
 dataflow cobrem as operações da biblioteca padrão e um pipeline CSV completo.
-O fuzzing do avaliador usa um ambiente isolado sem bindings de acesso a arquivos.
+O fuzzing do avaliador usa um ambiente isolado sem vínculos de acesso a arquivos.
 
 ## Avaliação concorrente da AST
 
@@ -33,10 +33,10 @@ O limite de workers vem de `GOMAXPROCS`. Com `GOMAXPROCS=1`, a avaliação
 ocorre em sequência. Os pontos de entrada `Evaluate` e `EvaluateIn` também
 oferecem avaliação sequencial.
 
-Listas e records com trabalho suficiente podem distribuir seus elementos ou
+Listas e registros com trabalho suficiente podem distribuir seus elementos ou
 campos entre workers, desde que todos sejam expressões puras que só dependam
-de bindings internos ao próprio item. Chamadas, callbacks de dataflow e
-acessos a bindings externos seguem a ordem sequencial. Dentro de um callback,
+de vínculos internos ao próprio item. Chamadas, callbacks de dataflow e
+acessos a vínculos externos seguem a ordem sequencial. Dentro de um callback,
 lotes puros podem usar o pool da avaliação em andamento. Os resultados dos
 workers são recolhidos pela posição original, inclusive quando mais de um
 item falha. Os testes verificam a execução simultânea, o limite do pool,
