@@ -38,11 +38,11 @@ Em Linux ou macOS:
 
 O resultado fica em `site/` e pode ser servido por qualquer hospedagem de arquivos estáticos. A configuração `site_url` aponta para o endereço **pretendido** no GitHub Pages: `https://gabrielcampellounb.github.io/gopherflow/`. O subcaminho `/gopherflow/` vem do nome do repositório; o MkDocs gera links e recursos relativos a essa base.
 
-## Publicação futura pelo GitHub Pages
+## Publicação pelo GitHub Pages
 
-O workflow `.github/workflows/docs-pages.yml` prepara a publicação automática. Ele só é acionado por um **push em `main`**: instala as dependências de `requirements-docs.txt`, executa `python -m mkdocs build --strict`, envia apenas `site/` como artefato e, se o build passar, publica esse artefato no ambiente `github-pages`. Os arquivos gerados e o ambiente virtual permanecem ignorados pelo Git.
+O workflow `.github/workflows/docs-pages.yml` já está na `main`. Ele é acionado por um **push em `main`**: instala as dependências de `requirements-docs.txt`, executa `python -m mkdocs build --strict`, envia apenas `site/` como artefato e, se o build passar, tenta publicar esse artefato no ambiente `github-pages`. Os arquivos gerados e o ambiente virtual permanecem ignorados pelo Git.
 
-Depois da aprovação do grupo e **antes** de integrar a documentação em `main`, alguém com acesso administrativo ao repositório deve selecionar **Settings → Pages → Build and deployment → Source: GitHub Actions**. É recomendável criar ou configurar o ambiente `github-pages` em **Settings → Environments** e restringi-lo à branch `main`. A integração em `main` então acionará a primeira execução; se o Pages ainda não estiver configurado, a etapa de publicação poderá falhar e precisará ser repetida após a configuração. Até essas decisões, o workflow permanece apenas como arquivo local nesta branch; ele não ativa o Pages nem modifica configurações remotas.
+A documentação já foi integrada à `main`; isso, por si só, não confirma que o site esteja acessível. A publicação depende das configurações do repositório em **Settings → Pages → Build and deployment → Source: GitHub Actions** e do ambiente `github-pages` em **Settings → Environments**, preferencialmente restrito à branch `main`. Se uma execução falhar, consulte o registro do GitHub Actions para identificar a configuração pendente antes de alterar o workflow.
 
 ## Antes de publicar
 

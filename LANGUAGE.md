@@ -204,8 +204,10 @@ digit =
 
 Dentro de strings, aspas e barras invertidas devem ser escapadas. Os escapes
 reconhecidos são `\"`, `\\`, `\n`, `\r` e `\t`. LF, CRLF e CR isolado contam como quebra de linha. Uma quebra de linha
-literal dentro de uma string encerra a leitura com erro. As colunas dos
-diagnósticos contam pontos de código Unicode, e os offsets contam bytes.
+literal dentro de uma string encerra a leitura com erro. Bytes UTF-8 inválidos
+fora de strings geram diagnóstico; dentro de strings, o lexer não valida cada
+sequência de bytes. As colunas dos diagnósticos contam pontos de código Unicode,
+e os offsets contam bytes.
 
 ### Palavras reservadas
 
@@ -265,7 +267,7 @@ primeiro argumento. `x |> f(a, b)` equivale a `f(x, a, b)`.
 O analisador aceita até 4.096 níveis de aninhamento da sintaxe e árvores de
 expressão com até 1.024 nós por caminho da raiz a uma folha. Cadeias longas
 de operadores ou sufixos também contam para a profundidade da árvore. O
-limite de profundidade permite listas e records largos.
+limite de profundidade permite listas e registros largos.
 
 ## Semântica básica
 
@@ -290,7 +292,7 @@ deve produzir um erro de tipo.
 
 ### Igualdade de coleções
 
-Listas comparam seus elementos na ordem. Records comparam as chaves e os
+Listas comparam seus elementos na ordem. Registros comparam as chaves e os
 respectivos valores, independentemente da ordem dos campos. Streams comparam
 a ordem das colunas, quando presente, e os elementos na ordem. As comparações
 aplicam as mesmas regras aos valores aninhados. Por exemplo, `[0] == [-0]`
@@ -380,7 +382,7 @@ operações executam de forma síncrona.
 
 | Operação | Resultado |
 |---|---|
-| `source(path)` | Stream de records lidos de um CSV local. |
+| `source(path)` | Stream de registros lidos de um CSV local. |
 | `map(data, f)` | Stream com o resultado de `f(item)` para cada item. |
 | `filter(data, f)` | Stream com os itens para os quais `f(item)` retorna `true`. O retorno deve ser `Bool`. |
 | `flatMap(data, f)` | Stream com os elementos das listas ou streams retornados por `f(item)`, concatenados em ordem. |
@@ -388,7 +390,7 @@ operações executam de forma síncrona.
 | `keyBy(data, f)` | Record que associa cada chave `String` retornada por `f(item)` ao stream de itens dessa chave. |
 | `reduce(data, initial, f)` | Resultado de aplicar `f(acumulador, item)` sucessivamente. Em uma entrada vazia, retorna `initial`. |
 | `forEach(data, f)` | Executa `f(item)` pela ordem de entrada e retorna `null`. |
-| `sink(data, path)` | Grava os records em um CSV local e retorna `null`. |
+| `sink(data, path)` | Grava os registros em um CSV local e retorna `null`. |
 
 `source` aceita arquivos UTF-8 com ou sem BOM. Usa a primeira linha como
 cabeçalho e exige nomes de coluna únicos e não vazios. Uma primeira linha
@@ -400,7 +402,7 @@ dentro de campos entre aspas são preservadas.
 `sink` exige que todas as linhas tenham os mesmos campos e que seus valores
 sejam `String`, `Number`, `Bool` ou `Null`. Valores `Null` viram células vazias.
 A ordem de colunas do CSV de origem é preservada por `filter`, `take` e
-`keyBy`. Para records sem cabeçalho de origem, `sink` ordena as colunas pelo
+`keyBy`. Para registros sem cabeçalho de origem, `sink` ordena as colunas pelo
 nome. Um stream vazio com cabeçalho grava somente o cabeçalho. A gravação
 substitui o destino após a geração bem-sucedida do CSV. Ao atualizar um
 arquivo regular existente, preserva os bits de permissão. No Linux, também

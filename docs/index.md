@@ -2,7 +2,7 @@
 
 GopherFlow é uma linguagem funcional para explorar transformações de dados em um interpretador escrito em Go. Um programa combina expressões, funções e operações de fluxo; a CLI executa um arquivo `.gf` e imprime o valor final.
 
-O projeto foi desenvolvido para a disciplina de Linguagens de Programação da Universidade de Brasília (UnB). Esta documentação atende a dois percursos:
+O projeto foi desenvolvido para a disciplina de Linguagens de Programação da Universidade de Brasília (UnB). Use os caminhos abaixo para aprender a linguagem ou estudar sua implementação:
 
 | Quero… | Comece por |
 | --- | --- |
@@ -27,4 +27,4 @@ O resultado é `20`: filtra `2` e `4`, calcula `4` e `16` e soma ambos. `|>` pas
 !!! note "Dois nomes, papéis diferentes"
     **GopherFlow** é a linguagem interpretada. **Go** é a linguagem em que o interpretador foi implementado. [Entenda a escolha de Go](implementacao/go.md).
 
-A [especificação integral da linguagem](https://github.com/gabrielcampellounb/gopherflow/blob/main/LANGUAGE.md) permanece no repositório. O [guia de estudo em PDF](GopherFlow-guia-de-estudo.pdf) detalha a arquitetura em uma revisão anterior; confira o código atual ao estudar pontos que possam ter mudado.
+A [especificação integral da linguagem](https://github.com/gabrielcampellounb/gopherflow/blob/main/LANGUAGE.md) permanece no repositório. O [guia de estudo em PDF](GopherFlow-guia-de-estudo.pdf) detalha a arquitetura em uma revisão anterior; confira o código atual ao estudar pontos que possam ter mudado. O roteiro de apresentação do PDF prevê 15 a 20 minutos, mas o vídeo final desta disciplina tem limite de 10 minutos.

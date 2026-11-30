@@ -17,7 +17,7 @@ go test -coverprofile=coverage.out ./...
 go tool cover -func=coverage.out
 ```
 
-O detector de corridas depende de uma plataforma e toolchain compatíveis; a cobertura mede código exercitado pelos testes, não prova ausência de falhas. Esses comandos são opções de validação e devem ser relatados como executados somente quando forem efetivamente rodados.
+O detector de corridas depende de uma plataforma e um conjunto de ferramentas compatíveis; a cobertura mede código exercitado pelos testes, não prova ausência de falhas.
 
 O `Makefile` contém atalhos como `make test`, `make coverage` e `make check`. `make check` também invoca `staticcheck` e o detector de corridas; em Windows, use os comandos Go diretamente ou instale ferramentas Unix compatíveis para executar o `Makefile`.
 

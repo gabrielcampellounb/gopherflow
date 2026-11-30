@@ -11,6 +11,7 @@ Esta página descreve **limites da implementação atual**. As sugestões ao fim
 - Números são baseados em `float64`; cálculos decimais podem refletir arredondamento de ponto flutuante.
 - O parser limita aninhamento sintático e profundidade da AST; chamadas de função ativas também têm limite de 1.024.
 - `source` e `sink` trabalham com CSV local. Caminhos são relativos ao diretório de trabalho, e a CLI não oferece seleção de formato ou de codificação por parâmetro.
+- A validação de UTF-8 do código-fonte não rejeita bytes inválidos dentro de literais `String`; a saída da CLI representa esses bytes com escapes.
 - Os pacotes `internal` são detalhes de implementação, sem API pública estável para terceiros.
 
 ## Possibilidades para investigação

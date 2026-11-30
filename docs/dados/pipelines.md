@@ -39,7 +39,7 @@ O filtro remove Curitiba. `map` constrói novos registros e descarta os metadado
 
 ## Como o CSV é interpretado
 
-`source(path)` lê um CSV local em UTF-8, com ou sem BOM inicial. A primeira linha é o cabeçalho: os nomes precisam ser únicos e não vazios. Um arquivo vazio produz um `Stream` vazio. Células com números decimais finitos viram `Number`; outras células, inclusive vazias, viram `String`. Campos entre aspas podem conter quebras de linha.
+`source(path)` espera um CSV local em UTF-8, com ou sem BOM inicial. A primeira linha é o cabeçalho: os nomes precisam ser únicos e não vazios. Um arquivo vazio produz um `Stream` vazio. Células com números decimais finitos viram `Number`; outras células, inclusive vazias, viram `String`. Campos entre aspas podem conter quebras de linha.
 
 `sink(data, path)` exige registros com os mesmos campos e valores escalares (`String`, `Number`, `Bool` ou `Null`). `Null` vira uma célula vazia. `filter`, `take` e cada grupo de `keyBy` preservam a ordem das colunas de origem; `map` e `flatMap` não preservam esse metadado. Para registros sem cabeçalho herdado, a saída usa a ordem alfabética dos nomes. Um stream vazio com cabeçalho produz apenas o cabeçalho.
 
