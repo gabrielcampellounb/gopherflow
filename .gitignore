@@ -6,3 +6,7 @@ coverage.html
 .DS_Store
 .idea/
 .vscode/
+/.venv-docs/
+/site/
+/gopherflow
+/gopherflow.exe

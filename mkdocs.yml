@@ -1,0 +1,72 @@
+site_name: GopherFlow
+site_description: Documentação da linguagem GopherFlow e de seu interpretador em Go
+site_url: https://gabrielcampellounb.github.io/gopherflow/
+repo_url: https://github.com/gabrielcampellounb/gopherflow
+repo_name: gabrielcampellounb/gopherflow
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Mudar para tema escuro
+    - scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Mudar para tema claro
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang: pt
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+nav:
+  - Início: index.md
+  - Começar:
+      - Instalação e execução: comecando.md
+      - Tutorial para iniciantes: tutorial.md
+  - Linguagem:
+      - Sintaxe e precedência: linguagem/sintaxe.md
+      - Tipos, listas e registros: linguagem/tipos.md
+      - Funções e recursão: linguagem/funcoes.md
+      - Condicionais e lógica: linguagem/condicionais.md
+  - Processamento de dados:
+      - Pipelines e CSV: dados/pipelines.md
+      - Biblioteca padrão: dados/biblioteca.md
+  - Implementação:
+      - Arquitetura: implementacao/arquitetura.md
+      - Otimização da AST: implementacao/otimizacao.md
+      - Concorrência: implementacao/concorrencia.md
+      - Por que Go?: implementacao/go.md
+  - Qualidade e projeto:
+      - Testes e validação: qualidade/testes.md
+      - Guia técnico de testes: TESTING.md
+      - Limitações e possibilidades: qualidade/limitacoes.md
+      - Integrantes e contribuições: contribuicoes.md
+      - Gerar este site: site.md
+      - Guia de estudo (PDF): GopherFlow-guia-de-estudo.pdf
