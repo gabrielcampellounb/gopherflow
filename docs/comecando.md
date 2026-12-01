@@ -38,7 +38,7 @@ let nome = "GopherFlow" in
     if 3 > 2 then nome else "erro";
 ```
 
-Execute `go run ./cmd/gopherflow primeiro.gf`. A saída é `"GopherFlow"`. A CLI aceita apenas um arquivo por invocação. Sem arquivo, avalia `null`; com mais de um argumento, informa o uso e retorna código 2.
+Execute `go run ./cmd/gopherflow primeiro.gf`. A saída é `"GopherFlow"`. A CLI aceita apenas um arquivo por invocação e a opção `--trace-workers` antes dele. Sem arquivo, avalia `null`; com mais de um argumento, informa o uso e retorna código 2. Para ver a concorrência em ação, use o [exemplo de aproximação de π](https://github.com/gabrielcampellounb/gopherflow/tree/main/examples).
 
 Os arquivos de entrada e saída citados dentro de `source("...")` e `sink("...")` são resolvidos a partir do **diretório de trabalho do processo**, não da pasta em que está o `.gf`. Essa distinção importa ao [processar CSV](dados/pipelines.md).
 

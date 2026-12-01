@@ -1,6 +1,17 @@
 # Concorrência e seus limites
 
-O executável chama `EvaluateConcurrent(program, GOMAXPROCS(0))`. A função otimiza a AST e pode distribuir **elementos de listas** ou **valores de campos de registros** entre workers. `GOMAXPROCS=1` desativa essa distribuição e mantém a avaliação sequencial.
+O executável chama `EvaluateConcurrent(program, GOMAXPROCS(0))`. A função otimiza a AST e pode distribuir **elementos de listas** ou **valores de campos de registros** entre workers. `GOMAXPROCS=1` desativa essa distribuição e mantém a avaliação sequencial. Com a opção de trace, a CLI usa a variante `EvaluateConcurrentWithTrace` com a mesma avaliação.
+
+## Ver o agendamento
+
+A opção `--trace-workers` mostra em `stderr` o tamanho do lote, o número de workers e os blocos entregues ao pool. Ela não altera o resultado do programa nem insere pausas artificiais. O [exemplo de aproximação de π](https://github.com/gabrielcampellounb/gopherflow/blob/main/examples/pi_workers.gf) foi preparado para demonstrar o mecanismo:
+
+```sh
+GOMAXPROCS=1 go run ./cmd/gopherflow --trace-workers examples/pi_workers.gf
+GOMAXPROCS=4 go run ./cmd/gopherflow --trace-workers examples/pi_workers.gf
+```
+
+Com quatro workers, as 64 parcelas independentes são divididas em quatro blocos de 16. O `reduce` que soma as parcelas é executado sequencialmente depois que a lista está pronta. Veja o [roteiro completo para gravação](https://github.com/gabrielcampellounb/gopherflow/tree/main/examples).
 
 ## Quando existe um lote
 

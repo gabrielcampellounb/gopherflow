@@ -51,7 +51,7 @@ Em qualquer sistema, também é possível executar sem criar binário na raiz:
 go run ./cmd/gopherflow examples/hello.gf
 ```
 
-A saída do exemplo é `"Olá, mundo"`. A CLI aceita **um arquivo por execução**. Sem argumento, avalia `null`. Os caminhos usados por `source` e `sink` são relativos ao diretório de trabalho do processo.
+A saída do exemplo é `"Olá, mundo"`. A CLI aceita **um arquivo por execução** e a opção `--trace-workers` antes do arquivo para exibir o plano de concorrência. Sem argumento, avalia `null`. Os caminhos usados por `source` e `sink` são relativos ao diretório de trabalho do processo. Veja a [demonstração de aproximação de π com workers](examples/README.md).
 
 ## Exemplo de CSV
 

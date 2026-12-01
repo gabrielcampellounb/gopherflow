@@ -18,8 +18,13 @@ func main() {
 }
 
 func run(args []string, stdout, stderr io.Writer) int {
+	traceWorkers := false
+	if len(args) > 0 && args[0] == "--trace-workers" {
+		traceWorkers = true
+		args = args[1:]
+	}
 	if len(args) > 1 {
-		fmt.Fprintln(stderr, "usage: gopherflow [file]")
+		fmt.Fprintln(stderr, "usage: gopherflow [--trace-workers] [file]")
 		return 2
 	}
 	source := "null"
@@ -36,7 +41,12 @@ func run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, err)
 		return 1
 	}
-	value, err := evaluator.EvaluateConcurrent(program, goruntime.GOMAXPROCS(0))
+	var value runtime.Value
+	if traceWorkers {
+		value, err = evaluator.EvaluateConcurrentWithTrace(program, goruntime.GOMAXPROCS(0), stderr)
+	} else {
+		value, err = evaluator.EvaluateConcurrent(program, goruntime.GOMAXPROCS(0))
+	}
 	if err != nil {
 		fmt.Fprintln(stderr, err)
 		return 1

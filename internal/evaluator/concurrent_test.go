@@ -56,6 +56,47 @@ func TestConcurrentEvaluationOrdersListsAndRecords(t *testing.T) {
 	}
 }
 
+func TestConcurrentTraceReportsWorkerPlan(t *testing.T) {
+	const count = 4 * nonliteralItemsPerWorker
+	items := make([]string, count)
+	for i := range items {
+		items[i] = fmt.Sprintf("let x = %d in x * 2", i)
+	}
+	program := parallelTestProgram(t, "["+strings.Join(items, ",")+"]")
+	var trace strings.Builder
+	result, err := EvaluateConcurrentWithTrace(program, 4, &trace)
+	if err != nil || len(result.(runtime.List)) != count {
+		t.Fatalf("result=%v error=%v", result, err)
+	}
+	want := "[workers] lote: 64 itens, 64 não literais, 4 blocos; pool com 4 workers\n" +
+		"[workers] bloco 1/4: itens 1..16\n" +
+		"[workers] bloco 2/4: itens 17..32\n" +
+		"[workers] bloco 3/4: itens 33..48\n" +
+		"[workers] bloco 4/4: itens 49..64\n" +
+		"[workers] lote concluído; ordem original preservada\n"
+	if trace.String() != want {
+		t.Fatalf("trace=%q, want %q", trace.String(), want)
+	}
+}
+
+func TestConcurrentTraceReportsSequentialLimit(t *testing.T) {
+	const count = 2 * nonliteralItemsPerWorker
+	items := make([]string, count)
+	for i := range items {
+		items[i] = fmt.Sprintf("let x = %d in x * 2", i)
+	}
+	program := parallelTestProgram(t, "["+strings.Join(items, ",")+"]")
+	var trace strings.Builder
+	result, err := EvaluateConcurrentWithTrace(program, 1, &trace)
+	if err != nil || len(result.(runtime.List)) != count {
+		t.Fatalf("result=%v error=%v", result, err)
+	}
+	want := "[workers] lote com 32 itens: execução sequencial (limite de workers: 1)\n"
+	if trace.String() != want {
+		t.Fatalf("trace=%q, want %q", trace.String(), want)
+	}
+}
+
 func TestConcurrentEvaluationReturnsFirstSourceError(t *testing.T) {
 	items := make([]string, 4*nonliteralItemsPerWorker)
 	for i := range items {

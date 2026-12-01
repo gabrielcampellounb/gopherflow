@@ -1,6 +1,8 @@
 package evaluator
 
 import (
+	"fmt"
+	"io"
 	"sync"
 
 	"github.com/gabrielcampellounb/gopherflow/internal/ast"
@@ -12,14 +14,27 @@ type execution struct {
 	workerLimit int
 	callDepth   int
 	pool        *workerPool
+	trace       io.Writer
 }
 
 // EvaluateConcurrent optimizes the AST and evaluates independent batches with
 // up to workers goroutines. Counts below two use sequential evaluation.
 func EvaluateConcurrent(program *ast.Program, workers int) (runtime.Value, error) {
-	exec := &execution{workerLimit: workers}
+	return EvaluateConcurrentWithTrace(program, workers, nil)
+}
+
+// EvaluateConcurrentWithTrace evaluates like EvaluateConcurrent and writes a
+// deterministic description of eligible worker batches when trace is not nil.
+func EvaluateConcurrentWithTrace(program *ast.Program, workers int, trace io.Writer) (runtime.Value, error) {
+	exec := &execution{workerLimit: workers, trace: trace}
 	defer exec.close()
 	return exec.evaluateProgram(Optimize(program), standardEnvironment())
+}
+
+func (exec *execution) tracef(format string, args ...any) {
+	if exec.trace != nil {
+		_, _ = fmt.Fprintf(exec.trace, format, args...)
+	}
 }
 
 func (exec *execution) close() {
@@ -51,7 +66,11 @@ func (pool *workerPool) grow(size int) {
 const nonliteralItemsPerWorker = 16
 
 func (exec *execution) parallelItems(count int, item func(int) ast.Expression) ([]runtime.Value, bool, error) {
-	if exec.workerLimit < 2 || count < 2*nonliteralItemsPerWorker {
+	if count < 2*nonliteralItemsPerWorker {
+		return nil, false, nil
+	}
+	if exec.workerLimit < 2 {
+		exec.tracef("[workers] lote com %d itens: execução sequencial (limite de workers: %d)\n", count, exec.workerLimit)
 		return nil, false, nil
 	}
 	nonliteral := 0
@@ -62,18 +81,21 @@ func (exec *execution) parallelItems(count int, item func(int) ast.Expression) (
 		}
 		nonliteral++
 		if !isClosedPure(expression, nil) {
+			exec.tracef("[workers] lote com %d itens: execução sequencial (item %d não é puro e fechado)\n", count, i+1)
 			return nil, false, nil
 		}
 	}
 
 	chunks := min(exec.workerLimit, nonliteral/nonliteralItemsPerWorker)
 	if chunks < 2 {
+		exec.tracef("[workers] lote com %d itens: execução sequencial (%d itens não literais)\n", count, nonliteral)
 		return nil, false, nil
 	}
 	if exec.pool == nil {
 		exec.pool = &workerPool{jobs: make(chan func())}
 	}
 	exec.pool.grow(chunks)
+	exec.tracef("[workers] lote: %d itens, %d não literais, %d blocos; pool com %d workers\n", count, nonliteral, chunks, exec.pool.size)
 
 	values := make([]runtime.Value, count)
 	chunkErrors := make([]error, chunks)
@@ -84,6 +106,7 @@ func (exec *execution) parallelItems(count int, item func(int) ast.Expression) (
 		if chunk < count%chunks {
 			last++
 		}
+		exec.tracef("[workers] bloco %d/%d: itens %d..%d\n", chunk+1, chunks, first+1, last)
 		done.Add(1)
 		exec.pool.jobs <- func() {
 			defer done.Done()
@@ -102,9 +125,11 @@ func (exec *execution) parallelItems(count int, item func(int) ast.Expression) (
 	done.Wait()
 	for _, err := range chunkErrors {
 		if err != nil {
+			exec.tracef("[workers] lote interrompido por erro\n")
 			return nil, true, err
 		}
 	}
+	exec.tracef("[workers] lote concluído; ordem original preservada\n")
 	return values, true, nil
 }
 

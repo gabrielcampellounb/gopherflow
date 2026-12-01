@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	goruntime "runtime"
 	"strings"
 	"testing"
 )
@@ -29,11 +30,12 @@ func TestCLI(t *testing.T) {
 	}{
 		{"default", nil, 0, "null\n", ""},
 		{"example", []string{"../../examples/hello.gf"}, 0, "\"Olá, mundo\"\n", ""},
+		{"workers example", []string{"../../examples/pi_workers.gf"}, 0, "{aproximacao_de_pi: 3.1415917435266576, termos: 64}\n", ""},
 		{"grammar", []string{writeProgram(t, "def add(x, y) = x + y; {items: [2, 3]}.items[1] |> add(4)")}, 0, "7\n", ""},
 		{"missing file", []string{filepath.Join(t.TempDir(), "missing.gf")}, 1, "", "missing.gf"},
 		{"invalid program", []string{writeProgram(t, "1 +")}, 1, "", "parser error at 1:4"},
 		{"runtime error", []string{writeProgram(t, "4 / (2 - 2)")}, 1, "", "runtime error at 1:3"},
-		{"multiple arguments", []string{"one", "two"}, 2, "", "usage: gopherflow [file]"},
+		{"multiple arguments", []string{"one", "two"}, 2, "", "usage: gopherflow [--trace-workers] [file]"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var stdout, stderr bytes.Buffer
@@ -113,6 +115,26 @@ func TestCLIConcurrentAST(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	if status := run([]string{writeProgram(t, source)}, &stdout, &stderr); status != 0 || stdout.String() != "4032\n" || stderr.Len() != 0 {
 		t.Fatalf("evaluation exited %d, stdout=%q stderr=%q", status, stdout.String(), stderr.String())
+	}
+}
+
+func TestCLITraceWorkers(t *testing.T) {
+	previous := goruntime.GOMAXPROCS(4)
+	defer goruntime.GOMAXPROCS(previous)
+
+	var stdout, stderr bytes.Buffer
+	status := run([]string{"--trace-workers", "../../examples/pi_workers.gf"}, &stdout, &stderr)
+	if status != 0 || stdout.String() != "{aproximacao_de_pi: 3.1415917435266576, termos: 64}\n" {
+		t.Fatalf("status=%d stdout=%q stderr=%q", status, stdout.String(), stderr.String())
+	}
+	want := "[workers] lote: 64 itens, 64 não literais, 4 blocos; pool com 4 workers\n" +
+		"[workers] bloco 1/4: itens 1..16\n" +
+		"[workers] bloco 2/4: itens 17..32\n" +
+		"[workers] bloco 3/4: itens 33..48\n" +
+		"[workers] bloco 4/4: itens 49..64\n" +
+		"[workers] lote concluído; ordem original preservada\n"
+	if stderr.String() != want {
+		t.Fatalf("trace=%q, want %q", stderr.String(), want)
 	}
 }
 

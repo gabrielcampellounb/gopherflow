@@ -1,6 +1,6 @@
 # Arquitetura do interpretador
 
-O executável em `cmd/gopherflow` lê um arquivo `.gf` (ou a expressão `null` sem argumento), analisa a fonte, avalia a AST e escreve o valor final. A CLI usa `EvaluateConcurrent`, que otimiza a árvore antes da avaliação. Os pontos de entrada `Evaluate` e `EvaluateIn` do pacote interno oferecem avaliação sequencial.
+O executável em `cmd/gopherflow` lê um arquivo `.gf` (ou a expressão `null` sem argumento), analisa a fonte, avalia a AST e escreve o valor final. A CLI usa `EvaluateConcurrent`, que otimiza a árvore antes da avaliação, ou `EvaluateConcurrentWithTrace` quando `--trace-workers` é solicitado. Os pontos de entrada `Evaluate` e `EvaluateIn` do pacote interno oferecem avaliação sequencial.
 
 ```mermaid
 flowchart LR
