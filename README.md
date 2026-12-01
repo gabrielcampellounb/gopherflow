@@ -2,9 +2,11 @@
 
 **GopherFlow** é uma linguagem experimental, funcional e dinamicamente tipada para transformar dados. O interpretador, escrito em **Go**, lê um programa `.gf`, constrói uma árvore sintática e avalia sua expressão principal. O projeto foi desenvolvido na disciplina de Linguagens de Programação da Universidade de Brasília (UnB).
 
-O objetivo é tornar explícita a composição de operações como filtrar, transformar e agregar registros, sem exigir que cada processamento seja escrito como um programa Go. GopherFlow é um projeto acadêmico em desenvolvimento, não uma plataforma de processamento distribuído.
+**Documentação completa:** [site MkDocs Material](https://luidgivarela.github.io/gopherflow-docs/) · [repositório da documentação](https://github.com/LuidgiVarela/gopherflow-docs).
 
-## O que já funciona
+O objetivo é tornar explícita a composição de operações como filtrar, transformar e agregar registros, sem exigir que cada processamento seja escrito como um programa Go. O escopo previsto para o trabalho final foi concluído e testado. GopherFlow permanece um projeto acadêmico experimental, sem pretensão de ser uma plataforma de produção ou de processamento distribuído.
+
+## Funcionalidades implementadas
 
 - Vínculos imutáveis, funções de primeira classe, closures, recursão e condicionais.
 - `Number`, `String`, `Bool`, `Null`, listas, registros e streams internos da biblioteca.
@@ -96,10 +98,12 @@ O projeto também possui testes de regressão, fuzzing, concorrência e CLI; o [
 
 ## Documentação
 
+A [documentação publicada](https://luidgivarela.github.io/gopherflow-docs/) é a referência principal para aprender a linguagem e estudar o interpretador. Os arquivos do site estão no [repositório da documentação](https://github.com/LuidgiVarela/gopherflow-docs); os links abaixo também permitem consultar as fontes Markdown neste repositório.
+
 - [Índice navegável](docs/index.md) e [primeiros passos](docs/comecando.md).
 - [Tutorial da linguagem](docs/tutorial.md), [referência das operações](docs/dados/biblioteca.md) e [arquitetura](docs/implementacao/arquitetura.md).
-- [Especificação completa da linguagem](LANGUAGE.md), [validação](docs/TESTING.md) e [guia de estudo em PDF](docs/GopherFlow-guia-de-estudo.pdf), produzido em uma revisão anterior. O roteiro de 15 a 20 minutos desse guia não corresponde ao limite atual de 10 minutos para o vídeo final.
-- [Como gerar o site HTML com MkDocs](docs/site.md). O endereço do GitHub Pages será divulgado após a publicação.
+- [Especificação completa da linguagem](LANGUAGE.md), [validação](docs/TESTING.md) e [guia de estudo em PDF](docs/GopherFlow-guia-de-estudo.pdf), produzido em uma revisão anterior.
+- [Como gerar o site HTML com MkDocs](docs/site.md).
 
 ## Integrantes e contribuições
 
